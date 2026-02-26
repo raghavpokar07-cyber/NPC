@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>National Powder Coating - QR Code</title>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+<style>
+  body {
+    font-family: 'Poppins', sans-serif;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    height: 100vh;
+    background: linear-gradient(135deg, #fff5e6, #ffd699);
+    margin: 0;
+  }
+  h1 {
+    color: #ff8400;
+    font-size: 1.8rem;
+    text-align: center;
+  }
+  #qrcode {
+    padding: 20px;
+    background: #ffffff;
+    border: 4px solid #ff8400;
+    border-radius: 20px;
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    margin: 20px;
+  }
+  p {
+    font-size: 1rem;
+    color: #444;
+    text-align: center;
+  }
+  footer {
+    position: absolute;
+    bottom: 10px;
+    text-align: center;
+    font-size: 0.9rem;
+    color: #777;
+  }
+</style>
+</head>
+<body>
+
+<h1>Scan to Visit<br>National Powder Coating</h1>
+<div id="qrcode"></div>
+<p>https://visionary-tanuki-add3eb.netlify.app/</p>
+
+<footer>© 2025 National Powder Coating</footer>
+
+<script>
+  // ✅ Your working Netlify site link
+  const siteURL = "https://visionary-tanuki-add3eb.netlify.app/";
+
+  new QRCode(document.getElementById("qrcode"), {
+    text: siteURL,
+    width: 220,
+    height: 220,
+    colorDark: "#ff8400",
+    colorLight: "#ffffff",
+    correctLevel: QRCode.CorrectLevel.H
+  });
+</script>
+
+</body>
+</html>

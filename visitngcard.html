@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Visiting Card</title>
+  <style>
+    body {
+      font-family: 'Segoe UI', Tahoma, sans-serif;
+      background: #e8e8e8;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      height: 100vh;
+    }
+    .card {
+      width: 3.5in;   /* Standard visiting card size */
+      height: 2in;
+      background: #fff;
+      border-radius: 12px;
+      box-shadow: 0 6px 20px rgba(0,0,0,0.25);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      position: relative;
+    }
+    /* Top bar */
+    .top-bar {
+      background: linear-gradient(135deg, #f05a28, #f4791f);
+      padding: 8px 10px;
+      color: white;
+      text-align: center;
+    }
+    .top-bar h1 {
+      margin: 0;
+      font-size: 15px;
+      font-weight: bold;
+      letter-spacing: 0.3px;
+    }
+    .top-bar p {
+      margin: 2px 0;
+      font-size: 10px;
+      line-height: 1.2;
+    }
+    /* Logo */
+    .logo {
+      position: absolute;
+      top: 10px;
+      left: 12px;
+      font-size: 20px;
+      font-weight: bold;
+      color: #fff;
+      font-family: Verdana, sans-serif;
+      opacity: 0.9;
+    }
+    /* Content */
+    .content {
+      flex: 1;
+      padding: 6px 12px;
+    }
+    .content h2 {
+      margin: 0 0 4px 0;
+      font-size: 13px;
+      color: #f05a28;
+      font-weight: bold;
+    }
+    .content p {
+      margin: 2px 0;
+      font-size: 10px;
+      line-height: 1.3;
+    }
+    .highlight {
+      color: #f05a28;
+      font-weight: bold;
+    }
+    /* Bottom design bar */
+    .bottom-bar {
+      background: linear-gradient(135deg, #f4791f, #f05a28);
+      height: 15px;
+      border-top-left-radius: 50% 10px;
+      border-top-right-radius: 50% 10px;
+    }
+  </style>
+</head>
+<body>
+  <div class="card">
+    <div class="top-bar">
+      <div class="logo">npc</div>
+      <h1>National Powder Coating</h1>
+      <p>An ultimate place for quality powder coating</p>
+      <p>All kinds of powder coating on Aluminium & M.S.</p>
+    </div>
+    <div class="content">
+      <h2>Bharat Pokar</h2>
+      <p><span class="highlight">Mobile:</span> 9028238033 / 9925861536</p>
+      <p><span class="highlight">Email:</span> nationalpc999@gmail.com</p>
+      <p><span class="highlight">Address:</span><br>
+         H. No. 169/1, Shed No-5, Om Compound,<br>
+         Opp. GP Parsik Bank, Narpoli,<br>
+         Bhiwandi - 421305</p>
+    </div>
+    <div class="bottom-bar"></div>
+  </div>
+</body>
+</html>

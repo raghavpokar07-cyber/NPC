@@ -1,0 +1,155 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3D Aluminum Cube - Clean Color</title>
+<style>
+:root{
+  --size: 260px;
+  --half: calc(var(--size)/2);
+  --cubeColor: #d6d6d6; /* default aluminum */
+}
+
+html,body{
+  margin:0; padding:0;
+  height:100%;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  flex-direction:column;
+  background:#f0f0f0;
+  font-family:sans-serif;
+  gap:20px;
+}
+
+.scene{
+  width: var(--size);
+  height: var(--size);
+  perspective:1200px;
+  cursor:grab;
+  user-select:none;
+  touch-action:none;
+}
+
+.scene:active{ cursor:grabbing; }
+
+.cube{
+  width:100%;
+  height:100%;
+  position:relative;
+  transform-style: preserve-3d;
+  transform: rotateY(25deg) rotateX(-15deg);
+  transition: transform 90ms linear;
+}
+
+.face{
+  position:absolute;
+  width:var(--size);
+  height:var(--size);
+  border-radius:8px;
+  border:1px solid rgba(0,0,0,0.1);
+
+  /* Full base color */
+  background: var(--cubeColor);
+
+  /* subtle brushed effect without strong white highlight */
+  background-image: repeating-linear-gradient(90deg, rgba(255,255,255,0.05) 0 2px, transparent 2px 4px);
+  background-blend-mode: overlay;
+
+  box-shadow:0 8px 18px rgba(20,30,40,0.15), inset 0 2px 6px rgba(255,255,255,0.08);
+}
+
+.front  { transform: rotateY(0deg) translateZ(var(--half)); }
+.back   { transform: rotateY(180deg) translateZ(var(--half)); }
+.right  { transform: rotateY(90deg) translateZ(var(--half)); }
+.left   { transform: rotateY(-90deg) translateZ(var(--half)); }
+.top    { transform: rotateX(90deg) translateZ(var(--half)); }
+.bottom { transform: rotateX(-90deg) translateZ(var(--half)); }
+
+.controls{
+  display:flex;
+  gap:10px;
+  flex-wrap:wrap;
+  justify-content:center;
+}
+
+.btn{
+  padding:10px 14px;
+  border-radius:8px;
+  background:#0b66ff;
+  color:#fff;
+  border:none;
+  cursor:pointer;
+  font-weight:600;
+}
+.btn.secondary{ background:#6c757d; }
+
+.colorPicker{
+  width:60px;
+  height:40px;
+  border:2px solid #aaa;
+  border-radius:6px;
+  cursor:pointer;
+}
+</style>
+<body>
+<div class="scene" id="scene">
+  <div class="cube" id="cube">
+    <div class="face front"></div>
+    <div class="face back"></div>
+    <div class="face right"></div>
+    <div class="face left"></div>
+    <div class="face top"></div>
+    <div class="face bottom"></div>
+  </div>
+</div>
+<br>
+<br>
+<br>
+<br>
+<br>
+<div class="controls">
+  <button class="btn" id="upBtn">UP</button>
+  <button class="btn" id="downBtn">DOWN</button>
+  <button class="btn" id="leftBtn">LEFT</button>
+  <button class="btn" id="rightBtn">RIGHT</button>
+  <button class="btn" id="resetBtn"></a>RESET</button>
+  <input type="color" class="colorPicker" id="colorPicker" value="#d6d6d6">
+</div>
+
+<script>
+const cube = document.getElementById('cube');
+const scene = document.getElementById('scene');
+const picker = document.getElementById('colorPicker');
+
+let rotateX=-15, rotateY=25;
+const step=12, wheelSensitivity=0.18, pointerSensitivity=0.45;
+
+function applyTransform(){ cube.style.transform = `rotateY(${rotateY}deg) rotateX(${rotateX}deg)`;}
+applyTransform();
+
+function rotateCube(axis,amt){ if(axis==='x') rotateX+=amt; if(axis==='y') rotateY+=amt; applyTransform(); }
+
+document.getElementById('upBtn').onclick = ()=>rotateCube('x',step);
+document.getElementById('downBtn').onclick = ()=>rotateCube('x',-step);
+document.getElementById('leftBtn').onclick = ()=>rotateCube('y',-step);
+document.getElementById('rightBtn').onclick = ()=>rotateCube('y',step);
+document.getElementById('resetBtn').onclick = ()=>{rotateX=-15;rotateY=25;applyTransform();};
+
+let dragging=false, lastX=0, lastY=0;
+scene.addEventListener('pointerdown',e=>{dragging=true;lastX=e.clientX;lastY=e.clientY;scene.setPointerCapture(e.pointerId);});
+scene.addEventListener('pointermove',e=>{if(!dragging)return; let dx=e.clientX-lastX, dy=e.clientY-lastY; rotateY+=dx*pointerSensitivity; rotateX-=dy*pointerSensitivity; applyTransform(); lastX=e.clientX; lastY=e.clientY;});
+scene.addEventListener('pointerup',()=>dragging=false);
+scene.addEventListener('pointercancel',()=>dragging=false);
+
+scene.addEventListener('wheel',e=>{ e.preventDefault(); rotateX-=e.deltaY*wheelSensitivity; rotateY+=e.deltaX*wheelSensitivity; applyTransform();},{passive:false});
+
+picker.addEventListener('input',e=>{document.documentElement.style.setProperty('--cubeColor', e.target.value);});
+</script>
+<div style="margin-top:20px; font-size:14px; color:#555; max-width:400px; text-align:center;">
+  <p>Use buttons, drag with mouse/touch, or scroll to rotate the cube. Pick a color to change the cube's appearance.</p>
+
+
+</body>
+</html>
